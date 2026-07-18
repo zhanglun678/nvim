@@ -5,13 +5,31 @@ return {
 
         "nvim-tree/nvim-web-devicons"
     },
-    opts = {},
+    opts = {
+        options ={
+            diagnostics = "nvim_lsp",
+            diagnostics_indicator = function (_,_,dict,_)
+                local indicator = " "
+                for level , num in pairs(dict) do
+                    local symbol
+                    if level == "erro" then
+                        symbol = " "
+                    elseif level == "warning" then
+                        symbol = " "
+                    else
+                        symbol = " "
+                    end
+                    indicator = indicator .. num .. symbol
+                end
+                return indicator
+            end
+        }
+    },
     keys = {
         -- 上一个buffer
         {"<leader>bh",":BufferLineCyclePrev<CR>",silent = true},
         -- 下一个buffer
         {"<leader>bl",":BufferLineCycleNext<CR>",silent = true},
-        {"<leader>bp",":BufferLinePick<CR>",silent = true},
         -- 删除一个buffer
         {"<leader>bd",":bdelete<CR>",silent = true},
     },

@@ -1,25 +1,54 @@
 return {
-    "mason-org/mason.nvim",
-    event = "VeryLazy",
-    dependencies = {
-        "neovim/nvim-lspconfig", -- 依然保留作为依赖，虽然不用它的 setup
-        "mason-org/mason-lspconfig.nvim"
-    },
-    config = function(_, opts)
-        require("mason").setup(opts)
-        local registry = require("mason-registry")
-        local success,package = pcall(registry.get_package,"lua-language-server")
-        if success and not package:is_installed() then
-            package:install()
-        end
+	"mason-org/mason.nvim",
+	event = "VeryLazy",
+	dependencies = {
+		"neovim/nvim-lspconfig",
+		"mason-org/mason-lspconfig.nvim",
+	},
+	config = function(_, opts)
+		require("mason").setup(opts)
+		local registry = require("mason-registry")
+		local function setup(name, config)
+			local success, package = pcall(registry.get_package, name)
+			if success and not package:is_installed() then
+				package:install()
+			end
+			local nvim_lsp = require("mason-lspconfig").get_mappings().package_to_lspconfig[name]
 
-        local nvim_lsp = require("mason-lspconfig").get_mappings().package_to_lspconfig["lua-language-server"]
---        require("lspconfig")[nvim_lsp].setup({})
-        --vim.lsp.config("lua_ls",{})
-        vim.lsp.config(nvim_lsp,{})
-        vim.cmd("LspStart")
-        vim.diagnostic.config({ update_in_insert = true })
+			config.capabilities = require("blink.cmp").get_lsp_capabilities()
+			config.on_attach = function(client)
+				client.server_capabilities.documentFormattingProvider = false
+				client.server_capabilities.documentRangeFormattingProvider = false
+			end
+			vim.lsp.config(nvim_lsp, config)
+		end
+		-- setup("java-language-server",{})
+		local servers = {
+			["lua-language-server"] = {
+				settings = {
+					Lua = {
+						diagnostics = {
+							globals = { "vim" },
+						},
+					},
+				},
+			},
+			["pyright"] = {},
+			["html-lsp"] = {},
+			["css-lsp"] = {},
+			["typescript-language-server"] = {},
+			["emmet-ls"] = {},
+		}
 
-    end
-    
+		for k, v in pairs(servers) do
+			setup(k, v)
+		end
+
+		vim.cmd("LspStart")
+		vim.diagnostic.config({
+			virtual_text = true,
+			-- 修改时时时显示错误
+			update_in_insert = true,
+		})
+	end,
 }

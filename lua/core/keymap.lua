@@ -5,3 +5,4 @@ vim.g.mapleader = " "
 vim.keymap.set("n","<leader>s",":source<CR>",{})
 
 
+--vim.keymap.set("n","<leader>f",":lua vim.lsp.buf.format()<CR>",{})
