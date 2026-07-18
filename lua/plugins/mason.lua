@@ -44,7 +44,7 @@ return {
 			setup(k, v)
 		end
 
-		vim.cmd("LspStart")
+	    vim.cmd("LspStart")
 		vim.diagnostic.config({
 			virtual_text = true,
 			-- 修改时时时显示错误

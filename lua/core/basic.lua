@@ -1,22 +1,29 @@
-vim.opt.number = true
-vim.opt.cursorline = true
+local opt = vim.opt
+opt.number = true
 
-vim.opt.colorcolumn = "80"
+--高亮当前行
+opt.cursorline = true
+
+opt.colorcolumn = "80"
 
 
-vim.opt.expandtab = true
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 0
+opt.expandtab = true
+opt.tabstop = 4
+opt.shiftwidth = 4
 
-vim.opt.autoread = true
+opt.autoread = true
 
 -- 分屏
-vim.opt.splitbelow = true
-vim.opt.splitright = true
+opt.splitbelow = true
+opt.splitright = true
 
 
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+opt.ignorecase = true
+opt.smartcase = true
 
 
-vim.opt.hlsearch = false
+opt.hlsearch = false
+
+-- 系统剪贴板
+opt.clipboard = "unnamedplus"
+

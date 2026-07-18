@@ -1,3 +1,4 @@
+--文件搜
 return {
     "nvim-telescope/telescope.nvim",
     dependencies = {
@@ -9,7 +10,7 @@ return {
                 .. "cmake --install build --prefix build",
         },
     },
-    cmd = "Telescope",
+   cmd = "Telescope",
     opts = {
         extensions = {
             fzf = {
@@ -25,5 +26,8 @@ return {
         telescope.setup(opts)
         telescope.load_extension("fzf")
     end,
+    keys ={
+        {"<leader>f",":Telescope find_files<CR>",silent = true},
+    }
 }
 
