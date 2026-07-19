@@ -1,6 +1,6 @@
 return {
   "nvim-treesitter/nvim-treesitter",
-  branch = "master", -- 或 "v0.9.2" 等稳定版本
+ -- branch = "master", -- 或 "v0.9.2" 等稳定版本
   event = "VeryLazy",
   build = ":TSUpdate",
   config = function()
